@@ -109,7 +109,7 @@ TERMINAL_MODE=restricted
 
 Do not commit real database credentials or JWT secrets. Keep local values in `.env` files and use your deployment platform's secret manager for production.
 
-The frontend currently connects to `http://localhost:5001`, and the backend allows CORS from `http://localhost:5173`.
+For deployment, set `VITE_API_URL` and `VITE_SOCKET_URL` on Vercel to your Railway backend URL, and set `CLIENT_ORIGIN` or `CLIENT_ORIGINS` on Railway to your Vercel frontend URL such as `https://collab-code-workspace.vercel.app`.
 
 ### 3. Prepare the database
 
@@ -224,6 +224,7 @@ DELETE /workspace/:roomId
 
 - Move client API and socket URLs to Vite environment variables.
 - Move CORS origins into server environment configuration.
+- Keep `DATABASE_URL` and `JWT_SECRET` configured on Railway so auth and persistence work in production.
 - Add a root workspace script or package manager workspace for one-command development.
 - Replace in-memory room storage with Redis or another shared adapter before horizontally scaling Socket.IO.
 - Persist Yjs updates more directly if document history, conflict recovery, or large-file performance becomes important.
