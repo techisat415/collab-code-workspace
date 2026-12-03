@@ -2,6 +2,7 @@ import { exec } from "child_process";
 import crypto from "crypto";
 import prisma from "../lib/prisma.js";
 import { createWorkspaceFile } from "./fileSyncService.js";
+import { isRestrictedTerminalMode } from "./terminalMode.js";
 
 function run(command) {
   return new Promise((resolve, reject) => {
@@ -13,12 +14,20 @@ function run(command) {
 }
 
 export async function ensureWorkspace(roomId) {
+  if (isRestrictedTerminalMode()) {
+    return;
+  }
+
   await run(
     `docker exec collab-1 mkdir -p /workspace/room-${roomId}`
   );
 }
 
 export async function deleteWorkspace(roomId) {
+  if (isRestrictedTerminalMode()) {
+    return;
+  }
+
   await run(
     `docker exec collab-1 rm -rf /workspace/room-${roomId}`
   );
